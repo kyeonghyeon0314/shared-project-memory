@@ -68,6 +68,13 @@ checks.append('idempotent-startup')
 text = call('hook_entry.py', event={'cwd': str(root)})['hookSpecificOutput']['additionalContext']
 assert len(text) <= 4000 and 'truncated' in text and 'gpt-6-luna' in text
 checks.append('bounded-unicode-context-and-model-policy')
+pinned_settings = settings.read_bytes()
+call('configure.py', '--apply', '--auto-models', '--extract-model', 'gpt-6-luna', '--extract-effort', 'medium')
+assert json.loads(settings.read_text(encoding='utf-8'))['models'] == {'summarization': {'model': None, 'effort': None}, 'extraction': {'model': 'gpt-6-luna', 'effort': 'medium'}}
+automatic = call('hook_entry.py', event={'cwd': str(root)})['hookSpecificOutput']['additionalContext']
+assert 'null means you choose' in automatic and 'gpt-6.1-sol' not in automatic
+settings.write_bytes(pinned_settings)
+checks.append('auto-models-clears-saved-choice')
 handoff = root / 'project-memory/checkpoints/20261010-120000-codex-budget.md'
 handoff.write_text('CHECKPOINT-HEAD: do not reuse the old MPC weights\n' + '세부 ' * 1500, encoding='utf-8')
 budgeted = call('hook_entry.py', event={'cwd': str(root)})['hookSpecificOutput']['additionalContext']

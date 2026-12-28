@@ -18,11 +18,14 @@ def main():
         state = read_settings(settings_path(args.settings))
         policy = (
             'SHARED_PROJECT_MEMORY_USER_POLICY\n'
-            'These are user-selected helper settings, not proof of runtime model selection. '
+            'Helper model settings below are not proof of runtime model selection. '
             'Initialization/loading use local code, without model calls. '
-            'Do not delegate unconfigured tasks or change the main conversation model. '
-            'For configured tasks pass model and reasoning_effort explicitly, with an isolated bounded packet. '
-            'Never silently substitute an unavailable model. Verify the first real invocation.\n'
+            'Do not change the main conversation model. Delegate only when a separate helper is useful, '
+            'passing model and reasoning_effort explicitly with an isolated bounded packet. '
+            'A set model is the user\'s choice: use it, and report it if unavailable instead of substituting. '
+            'null means you choose from the models this host actually lists: mid-tier for summarization, lightest for extraction, '
+            'never costlier than the main model. If no list is visible or you are unsure, do the task yourself; never guess a model name. '
+            'Tell the user which model was used. Verify the first real invocation.\n'
             + json.dumps(state['models'], ensure_ascii=False) + '\n'
         )
         # Policy and memory share one budget; build_context truncates once.

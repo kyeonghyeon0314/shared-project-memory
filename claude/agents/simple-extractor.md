@@ -1,7 +1,7 @@
 ---
 name: simple-extractor
 description: Perform a small read-only extraction or structured transformation from an explicitly supplied evidence packet, returning JSON. Use for simple extraction only. Not for research, coding, security review, or routine loading.
-model: claude-haiku-5-5
+model: haiku
 effort: medium
 tools: Read, Grep, Glob
 maxTurns: 3

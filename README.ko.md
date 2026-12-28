@@ -6,8 +6,8 @@ Codex와 Claude Code가 같은 프로젝트 기억(`project-memory/`)을 이어 
 
 | 폴더 | 대상 | 버전 |
 |---|---|---|
-| [`claude/`](claude/) | Claude Code 플러그인 (SessionStart 훅, 헬퍼 에이전트 2개, 스킬) | 0.1.5 |
-| [`codex/`](codex/) | Codex 로컬 플러그인 | 0.1.5 |
+| [`claude/`](claude/) | Claude Code 플러그인 (SessionStart 훅, 헬퍼 에이전트 2개, 스킬) | 0.1.6 |
+| [`codex/`](codex/) | Codex 로컬 플러그인 | 0.1.6 |
 
 공통 요구 사항: Python 3.11 이상, Git. 프로젝트 기억은 각 프로젝트 폴더 안에 있으므로 플러그인과 별개로 프로젝트를 따라 이동합니다.
 
@@ -25,7 +25,7 @@ python3 <설치된 claude 폴더>/scripts/configure.py --enable-auto-init
 python3 <설치된 claude 폴더>/scripts/configure.py --enable-auto-init --apply
 ```
 
-- 헬퍼 모델: `shared-project-memory:memory-summarizer`(claude-sonnet-5-5 / medium), `shared-project-memory:simple-extractor`(claude-haiku-5-5 / medium). 바꾸려면 `claude/agents/*.md`의 `model:`/`effort:`를 수정합니다.
+- 헬퍼 모델: `shared-project-memory:memory-summarizer`(`sonnet` / medium), `shared-project-memory:simple-extractor`(`haiku` / medium). 버전 없는 별칭이라 새 모델이 나와도 고칠 필요가 없습니다. Codex는 지정이 없으면 주 대화 모델이 고릅니다.
 - 이미 같은 이름(`shared-project-memory-local`)의 로컬 marketplace를 등록한 PC는 먼저 `claude plugin marketplace remove shared-project-memory-local` 후 위 명령으로 바꿉니다. 두 경로를 동시에 켜면 훅이 중복 실행됩니다.
 - 자세한 설정·제약: [`claude/README.md`](claude/README.md)
 

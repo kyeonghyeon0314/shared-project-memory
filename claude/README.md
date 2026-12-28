@@ -1,6 +1,6 @@
-# Shared Project Memory — Claude Code 플러그인 0.1.5
+# Shared Project Memory — Claude Code 플러그인 0.1.6
 
-프로젝트 안의 `project-memory/`로 작업 상태·결정·인계를 공유합니다. Codex 0.1.5 패키지와 같은 기억 형식(MEMORY.md / current.md / decisions.md / topics / checkpoints / archive)과 초기화 스크립트를 사용하므로 두 도구가 같은 기억을 이어 씁니다.
+프로젝트 안의 `project-memory/`로 작업 상태·결정·인계를 공유합니다. Codex 0.1.6 패키지와 같은 기억 형식(MEMORY.md / current.md / decisions.md / topics / checkpoints / archive)과 초기화 스크립트를 사용하므로 두 도구가 같은 기억을 이어 씁니다.
 
 ## 구성
 
@@ -35,10 +35,10 @@
 
 | 작업 | 에이전트(전체 이름) | 모델 / effort |
 |---|---|---|
-| 요약 | `shared-project-memory:memory-summarizer` | `claude-sonnet-5-5` / `medium` |
-| 추출 | `shared-project-memory:simple-extractor` | `claude-haiku-5-5` / `medium` |
+| 요약 | `shared-project-memory:memory-summarizer` | `sonnet` / `medium` |
+| 추출 | `shared-project-memory:simple-extractor` | `haiku` / `medium` |
 
-이 값은 패키지 작성자의 선택입니다. 계정에서 해당 모델을 쓸 수 없거나 다른 모델을 원하면 `agents/*.md` 앞부분의 `model:`/`effort:` 줄을 바꾼 뒤 `claude plugin validate`로 확인하세요. 호출할 때는 전체 이름을 쓰고 `model` 인수를 생략합니다. 같은 이름의 사용자 에이전트(`~/.claude/agents/`)와는 별개입니다. 첫 실제 호출에서 실행 기록의 모델/effort를 확인하세요.
+버전 번호 없는 별칭이라 새 모델이 나와도 파일을 고칠 필요가 없습니다(별칭이 가리키는 버전은 Claude Code와 계정이 정합니다). 다른 모델을 원하면 대화에서 말하면 됩니다. 에이전트가 호출할 때 `model` 인수로 넘깁니다. 해당 등급을 쓸 수 없으면 주 대화보다 비싸지 않은 모델을 고르거나 직접 처리하고, 어떤 모델을 썼는지 알립니다. 호출할 때는 전체 이름을 씁니다. 같은 이름의 사용자 에이전트(`~/.claude/agents/`)와는 별개입니다. 첫 실제 호출에서 실행 기록의 모델/effort를 확인하세요.
 
 ## 설치 (승인 후 직접 수행)
 

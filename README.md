@@ -95,6 +95,7 @@ Details: [`claude/README.md`](claude/README.md), [`codex/README.md`](codex/READM
 | SessionStart hook runs and injects memory | ✅ (Docker, live session) | ✅ (Windows host, after `/hooks` trust) |
 | Latest checkpoint survives a long `current.md` | ✅ | ✅ |
 | Helper agents run on the configured model | ✅ Sonnet / Haiku | ✅ user-selected models and effort |
+| Automatic helper model choice (0.1.6) | ✅ version-free aliases, live helper calls | not yet verified in a live session |
 
 CI runs the test suite on Linux, Windows and macOS with Python 3.11 and 3.13. Details are recorded in `claude/verification.json` and `codex/verification.json`.
 

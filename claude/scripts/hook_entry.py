@@ -21,9 +21,10 @@ def main():
             'Initialization/loading use local code, without model calls. Do not change the main conversation model. '
             'Optional helpers: summarization -> shared-project-memory:memory-summarizer; '
             'simple extraction -> shared-project-memory:simple-extractor. '
-            'Call them by these full names, omit the model argument so the agent file selects the model, '
-            'and pass an isolated bounded evidence packet. Do not use same-named user agents for these tasks. '
-            'Never silently substitute an unavailable model. Verify the first real invocation from execution metadata.\n'
+            'Call them by these full names with an isolated bounded evidence packet; do not use same-named user agents. '
+            'Omit the model argument (the agent file names a version-free tier) unless the user named a model. '
+            'If that tier is unavailable, choose a listed model no costlier than the main one, or do the task yourself; never guess a model name. '
+            'Tell the user which model was used. Verify the first real invocation from execution metadata.\n'
         )
         # Policy and memory share one budget; build_context truncates once.
         result = build_context(json.loads(raw), 'claude', state['auto_init'], state['approve_main'], preamble=policy)
