@@ -26,9 +26,9 @@ env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', CLAUDE_CONFIG_DIR=str(fixtur
 checks = []
 hook = json.loads((package / 'hooks/hooks.json').read_text(encoding='utf-8'))['hooks']['SessionStart'][0]['hooks'][0]
 assert hook['command'] == 'python3' and hook['args'] == ['${CLAUDE_PLUGIN_ROOT}/scripts/hook_entry.py']
-for agent, model in (('memory-summarizer', 'claude-sonnet-5-5'), ('simple-extractor', 'claude-haiku-5-5')):
+for agent, model in (('memory-summarizer', 'sonnet'), ('simple-extractor', 'haiku')):
     header = (package / 'agents' / (agent + '.md')).read_text(encoding='utf-8').split('---')[1]
-    assert f'name: {agent}' in header and f'model: {model}' in header and 'effort: medium' in header
+    assert f'name: {agent}' in header and f'model: {model}\n' in header and 'effort: medium' in header
 checks.append('exec-hook-and-agent-models-declared')
 
 def call(script, *arguments, event=None):

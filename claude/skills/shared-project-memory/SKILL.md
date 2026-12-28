@@ -27,10 +27,10 @@ Use the resolved `scripts/configure.py` path. It previews one user preference fi
 
 Ordinary memory updates use the parent context. Delegate only when a separate helper is useful, with an isolated bounded evidence packet:
 
-- Summarization: `shared-project-memory:memory-summarizer` (agent file sets `claude-sonnet-5-5`, effort `medium`).
-- Simple extraction: `shared-project-memory:simple-extractor` (agent file sets `claude-haiku-5-5`, effort `medium`).
+- Summarization: `shared-project-memory:memory-summarizer` (agent file sets the version-free alias `sonnet`, effort `medium`).
+- Simple extraction: `shared-project-memory:simple-extractor` (agent file sets the version-free alias `haiku`, effort `medium`).
 
-Always use these full namespaced names, and omit the `model` argument so the agent file's model and effort apply. Same-named agents in the user's `~/.claude/agents/` are different agents; do not use them for these tasks. Keep the main conversation model unchanged. If a model is unavailable for the account, report it; do not substitute silently. Verify model/effort from execution metadata after the first real helper call; an agent's self-description or config file is not runtime evidence. Do not create a test call just for routine saves.
+Always use these full namespaced names. Omit the `model` argument so the agent file's tier and effort apply, unless the user named a model for the task; then pass that model. Same-named agents in the user's `~/.claude/agents/` are different agents; do not use them for these tasks. Keep the main conversation model unchanged. If a tier is unavailable for the account, choose another model the Agent tool actually lists, no costlier than the main conversation model, or do the task in the parent context. If the user's named model is unavailable, report it instead of substituting. Never guess a model name. Say in one line which model was used. Verify model/effort from execution metadata after the first real helper call; an agent's self-description or config file is not runtime evidence. Do not create a test call just for routine saves.
 
 ## Save and hand off
 

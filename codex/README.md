@@ -1,4 +1,4 @@
-# Shared Project Memory — Codex 로컬 플러그인 0.1.5
+# Shared Project Memory — Codex 로컬 플러그인 0.1.6
 
 프로젝트 안의 `project-memory/`로 작업 상태·결정·인계를 공유합니다. 이 배포판은 Codex용이며 Claude 플러그인 manifest/에이전트는 포함하지 않습니다. 공용 Markdown 형식과 초기화 스크립트는 Claude 이식에 재사용할 수 있습니다.
 
@@ -10,7 +10,7 @@
 - `project-memory/.gitignore`가 `archive/`와 `.setup-complete.json`을 Git에서 제외합니다. 기존 `.gitignore`가 있으면 내용을 보존하고 규칙을 덧붙입니다. 규칙이 이미 있어도 `!` 부정 패턴 때문에 Git이 실제로 제외하지 않으면 규칙 묶음을 파일 끝에 다시 붙입니다. Git 저장소에서는 archive에 쓸 실제 파일 경로를 하나하나 `git check-ignore`로 확인한 뒤에만 사본을 만들고, 하나라도 제외되지 않으면 `.gitignore`를 되돌리고 아무것도 쓰지 않은 채 중단합니다. 초기화 결과의 `git_exposure.local_copies_verified_ignored`는 이 사전 검증 결과이고, `tracked_local_files`는 `git ls-files`로 찾은 이미 추적 중인 파일 목록입니다(둘은 별개입니다). 이미 커밋된 파일은 자동으로 추적 해제하지 않으므로 직접 `git rm --cached` 하고, 비밀값이 커밋된 적이 있다면 교체하세요.
 - 이 보호 규칙은 초기화를 실행할 때 적용됩니다. 이미 연결된 프로젝트는 세션 시작 때 초기화를 다시 실행하지 않으므로, 업데이트 후 `python scripts/setup_memory.py <프로젝트>`(미리보기)와 `--apply`를 한 번 직접 실행해야 `.gitignore` 보완이 적용됩니다. 이전 버전이 CLAUDE.md에 쓴 절대 경로 줄도 자동으로 고쳐지지 않습니다. 공유 파일(AGENTS.md, CLAUDE.md, MEMORY.md)에는 PC별 절대 경로를 쓰지 않습니다.
 - 자동 생성이 켜져 있어도 초기화가 거부되면(main/master 미동의 등) 이미 있는 `project-memory/`는 그대로 불러오고(Claude의 기본 기억 연결이 확인되지 않으면 MEMORY.md 색인도 제한된 길이로 함께 주입) `SHARED_PROJECT_MEMORY_SETUP_SKIPPED`로 이유를 알립니다.
-- 모델 선택은 받는 사람의 선택입니다. 기본 모델 매핑은 비어 있고 자동 별도 헬퍼 호출은 없습니다. 프로젝트 초기화·로딩은 Python으로 처리하며 모델을 호출하지 않습니다.
+- 헬퍼 모델은 정해 두지 않아도 됩니다. 지정이 없으면 주 대화 모델이 필요할 때 적당한 모델을 고르고, 지정하면 그 모델을 씁니다. 프로젝트 초기화·로딩은 Python으로 처리하며 모델을 호출하지 않습니다.
 - 작업 인계 저장은 에이전트가 스킬 지침을 따르는 방식입니다. 모든 대화를 자동 보관하거나 매 도구 호출을 관찰하는 기능은 아닙니다.
 
 ## 요구 환경
@@ -64,14 +64,23 @@ python scripts/setup_memory.py "C:/path/to/project" --apply
 
 ## 작업별 모델 선택 — 선택 사항
 
-본인 계정에서 지원되는 모델과 effort를 직접 정하세요. 두 작업의 선택은 주 대화 모델을 변경하지 않습니다. 아래 자리표시자는 실제 선택값으로 바꿔야 합니다.
+설정하지 않으면(기본값 `null`) 주 대화 모델이 그때 쓸 수 있는 모델 목록에서 고릅니다. 요약은 중간급, 추출은 가장 가벼운 모델이며 주 대화보다 비싼 모델은 쓰지 않습니다. 목록을 볼 수 없으면 헬퍼 없이 직접 처리합니다. 새 모델이 나와도 설정을 바꿀 필요가 없습니다.
+
+예전에 저장한 모델을 지우고 자동 선택으로 바꾸려면:
+
+```powershell
+python scripts/configure.py --auto-models
+# 미리보기 확인 후 같은 명령에 --apply 추가
+```
+
+특정 모델로 고정하려면 본인 계정에서 지원되는 모델과 effort를 직접 정하세요. 자동 선택이나 고정 모두 주 대화 모델을 변경하지 않습니다. 아래 자리표시자는 실제 선택값으로 바꿔야 합니다.
 
 ```powershell
 python scripts/configure.py --summary-model YOUR_SUMMARY_MODEL --summary-effort YOUR_EFFORT --extract-model YOUR_EXTRACTION_MODEL --extract-effort YOUR_EFFORT
 # 미리보기 확인 후 같은 명령에 --apply 추가
 ```
 
-앱의 명시적 모델 override 경로를 사용합니다. 스킬은 첫 실제 호출의 실행 메타데이터를 확인하도록 합니다. 계정/호스트가 모델을 지원하지 않으면 보고하며 다른 모델로 자동 대체하지 않습니다. 이 배포판은 서버에서 모델 정책을 강제하는 라우터가 아닙니다.
+앱의 명시적 모델 override 경로를 사용합니다. 스킬은 첫 실제 호출의 실행 메타데이터를 확인하도록 합니다. 고정한 모델을 계정/호스트가 지원하지 않으면 보고하며 다른 모델로 자동 대체하지 않습니다. 이 배포판은 서버에서 모델 정책을 강제하는 라우터가 아닙니다.
 
 ## 기존 스킬·훅이 이미 있는 PC
 

@@ -18,6 +18,7 @@ def main():
     group.add_argument('--enable-auto-init', action='store_true')
     group.add_argument('--disable-auto-init', action='store_true')
     parser.add_argument('--approve-main', action='store_true')
+    parser.add_argument('--auto-models', action='store_true', help='Clear saved helper models so the main agent chooses')
     parser.add_argument('--summary-model')
     parser.add_argument('--summary-effort')
     parser.add_argument('--extract-model')
@@ -32,6 +33,8 @@ def main():
         state['auto_init'] = False
     if args.approve_main:
         state['approve_main'] = True
+    if args.auto_models:
+        state['models'] = {task: {'model': None, 'effort': None} for task in ('summarization', 'extraction')}
     for task, model, effort in (
         ('summarization', args.summary_model, args.summary_effort),
         ('extraction', args.extract_model, args.extract_effort),
